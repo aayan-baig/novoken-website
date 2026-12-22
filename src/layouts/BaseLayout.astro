@@ -1,0 +1,81 @@
+---
+import "@fontsource-variable/manrope";
+import "../styles/global.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+	home?: boolean;
+	noindex?: boolean;
+}
+
+const {
+	title = "Novoken",
+	description = "We build software for the way people learn, work and live.",
+	home = false,
+	noindex = false
+} = Astro.props;
+
+const canonical = new URL(
+	Astro.url.pathname,
+	"https://www.novoken.net"
+);
+
+const navigation = [
+	{ label: "Products", href: "/products" },
+	{ label: "Company", href: "/company" },
+	{ label: "Newsroom", href: "/newsroom" },
+	{ label: "Contact", href: "/contact" }
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "");
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<link rel="icon" type="image/svg+xml" href="/novoken.svg" />
+
+		{!noindex && <link rel="canonical" href={canonical.href} />}
+		{noindex && <meta name="robots" content="noindex, follow" />}
+
+		<title>{title}</title>
+	</head>
+
+	<body class:list={[{ "home-page": home }]}>
+		<header>
+			<a href="/" class="logo">
+				<img src="/novoken.svg" alt="Novoken" />
+			</a>
+
+			<nav aria-label="Main navigation">
+				{navigation.map(({ label, href }) => (
+					<a
+						href={href}
+						aria-current={currentPath === href ? "page" : undefined}
+					>
+						{label}
+					</a>
+				))}
+			</nav>
+		</header>
+
+		<main>
+			<slot />
+		</main>
+
+		<footer>
+			<p>© {new Date().getFullYear()} Novoken</p>
+
+			<nav aria-label="Footer navigation">
+				<a href="https://www.instagram.com/therealnovoken/">
+					Instagram
+				</a>
+				<a href="/contact">Contact</a>
+			</nav>
+		</footer>
+	</body>
+</html>
