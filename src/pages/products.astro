@@ -1,32 +1,60 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const products = [
+	{
+		name: "Scudio",
+		logo: "/products/scudio.svg",
+		background: "#1f241f",
+		accent: "#315f45",
+		headline: "Connecting the educational journey.",
+		description: "Scudio brings together the records, achievements and experiences that shape a student's education.",
+		vision: "Our vision is to connect students, institutions and opportunity providers within a single educational ecosystem that accompanies students throughout their education.",
+		website: "https://www.scudio.org"
+	}
+];
 ---
 
 <BaseLayout
 	title="Products | Novoken"
-	description="Explore the products developed by Novoken."
+	description="Discover the products developed by Novoken and the vision behind them."
 >
-	<section class="page-heading">
-		<div class="container">
-			<h1>Products</h1>
-			<p>Software developed by Novoken.</p>
-		</div>
-	</section>
+	<div class="products-page">
+		<section class="products-intro">
+			<div class="container">
+				<h1>Our Products</h1>
+			</div>
+		</section>
 
-	<section class="page-content container">
-		<article class="product">
-			<h2>Scudio</h2>
+		<section class="products-list container" aria-label="Our products">
+			{products.map((product) => (
+				<article
+					class="product-showcase"
+					style={`--product-background: ${product.background}; --product-accent: ${product.accent};`}
+				>
+					<div class="product-brand">
+						<img
+							src={product.logo}
+							alt={`${product.name} logo`}
+						/>
+					</div>
 
-			<p>
-				Scudio helps students organize their academic records,
-				achievements and opportunities, bringing their educational
-				journey together in one place.
-			</p>
+					<div class="product-information">
+						<h2>{product.headline}</h2>
 
-			<a class="text-link" href="https://scudio.org">
-				Visit Scudio
-				<span aria-hidden="true">↗</span>
-			</a>
-		</article>
-	</section>
+						<p>{product.description}</p>
+
+						<p>{product.vision}</p>
+
+						<a
+							class="product-website"
+							href={product.website}
+						>
+							Visit {product.name} ↗
+						</a>
+					</div>
+				</article>
+			))}
+		</section>
+	</div>
 </BaseLayout>

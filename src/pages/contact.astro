@@ -4,32 +4,56 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
 	title="Contact | Novoken"
-	description="Get in touch with Novoken."
+	description="Contact Novoken for business enquiries, partnerships, feedback and product support."
 >
-	<section class="page-heading">
-		<div class="container">
-			<h1>Contact</h1>
+	<div class="contact-page">
+		<section class="contact-intro">
+			<div class="container">
+				<h1>Contact</h1>
+				<p>
+					For business enquiries, partnerships, feedback or other
+					questions about Novoken, get in touch with us.
+				</p>
+			</div>
+		</section>
 
-			<p>
-				Get in touch with Novoken.
-			</p>
+		<div class="contact-content container">
+			<section class="contact-general">
+				<h2>General enquiries</h2>
+
+				<a
+					class="contact-email"
+					href="mailto:connect@novoken.net"
+				>
+					connect@novoken.net
+				</a>
+			</section>
+
+			<div class="contact-secondary">
+				<section class="contact-support">
+					<h2>Product support</h2>
+					<p>
+						For questions or assistance concerning our products,
+						visit the respective product website.
+					</p>
+
+					<a class="contact-link" href="/products">
+						View products →
+					</a>
+				</section>
+
+				<section class="contact-social">
+					<h2>Social media</h2>
+					<p>Instagram</p>
+
+					<a
+						class="contact-link"
+						href="https://www.instagram.com/therealnovoken/"
+					>
+						@therealnovoken ↗
+					</a>
+				</section>
+			</div>
 		</div>
-	</section>
-
-	<section class="page-content container prose">
-		<h2>General enquiries</h2>
-
-		<p>
-			For business enquiries, partnerships or questions about
-			Novoken, contact us through our official Instagram account.
-		</p>
-
-		<a
-			class="text-link"
-			href="https://www.instagram.com/therealnovoken/"
-		>
-			@therealnovoken
-			<span aria-hidden="true">↗</span>
-		</a>
-	</section>
+	</div>
 </BaseLayout>
